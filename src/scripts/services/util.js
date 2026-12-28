@@ -8,8 +8,8 @@ export const htmlToText = (html) => {
     return '';
   }
 
-
-  const tempDiv = document.createElement('div');
+  // Elements of a separate document are inert, so no scripts or event handlers will run while parsing
+  const tempDiv = document.implementation.createHTMLDocument('').createElement('div');
   tempDiv.innerHTML = html;
 
   processLineBreaks(tempDiv);
